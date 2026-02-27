@@ -1,0 +1,12 @@
+local teleportPart = script.Parent
+local destino = workspace:WaitForChild("Destino")
+
+teleportPart.Touched:Connect(function(hit)
+	local character = hit.Parent
+	local humanoid = character:FindFirstChild("Humanoid")
+	local rootPart = character:FindFirstChild("HumanoidRootPart")
+
+	if humanoid and rootPart then
+		rootPart.CFrame = destino.CFrame + Vector3.new(0, 3, 0)
+	end
+end)
